@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolbox - Free Online Tools</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Inter,system-ui,Arial,sans-serif;
+background:#0b0b10;
+color:#eee;
+}
+
+header{
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #20202a;
+}
+
+.logo{
+font-size:25px;
+font-weight:800;
+}
+
+.logo span{
+color:#8b5cf6;
+}
+
+header button{
+background:none;
+border:0;
+color:#aaa;
+cursor:pointer;
+font-size:15px;
+}
+
+header button:hover{
+color:#fff;
+}
+
+main{
+max-width:1150px;
+margin:auto;
+padding:65px 20px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:45px;
+}
+
+.hero h1{
+font-size:clamp(40px,7vw,72px);
+line-height:1;
+margin:0 0 20px;
+}
+
+.hero h1 span{
+color:#8b5cf6;
+}
+
+.hero p{
+color:#999;
+font-size:18px;
+}
+
+.search{
+width:100%;
+max-width:650px;
+padding:16px 20px;
+border-radius:14px;
+border:1px solid #292936;
+background:#13131a;
+color:white;
+font-size:16px;
+margin:20px auto 0;
+display:block;
+outline:none;
+}
+
+.search:focus{
+border-color:#8b5cf6;
+}
+
+/* ADS */
+
+.ad{
+width:100%;
+min-height:90px;
+border:1px dashed #30303d;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#555;
+font-size:12px;
+margin:30px 0;
+background:#0d0d13;
+}
+
+.ad.small{
+min-height:70px;
+}
+
+.ad span{
+letter-spacing:1px;
+}
+
+/* TOOLS */
+
+h2{
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:16px;
+}
+
+.card{
+background:#12121a;
+border:1px solid #242431;
+border-radius:16px;
+padding:22px;
+color:white;
+text-decoration:none;
+transition:.2s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-3px);
+border-color:#8b5cf6;
+background:#161620;
+}
+
+.icon{
+font-size:25px;
+margin-bottom:14px;
+}
+
+.card h3{
+margin:0 0 8px;
+}
+
+.card p{
+margin:0;
+color:#999;
+font-size:14px;
+}
+
+/* TOOL */
+
+.tool{
+display:none;
+background:#12121a;
+border:1px solid #292936;
+border-radius:18px;
+padding:25px;
+margin-bottom:40px;
+}
+
+.tool.active{
+display:block;
+}
+
+.tool h2{
+margin-top:0;
+}
+
+textarea,
+input,
+select{
+width:100%;
+background:#0b0b10;
+color:#eee;
+border:1px solid #30303d;
+border-radius:10px;
+padding:13px;
+margin:7px 0;
+outline:none;
+}
+
+textarea{
+min-height:180px;
+resize:vertical;
+}
+
+button.action{
+background:#8b5cf6;
+color:white;
+border:0;
+border-radius:10px;
+padding:12px 17px;
+font-weight:700;
+cursor:pointer;
+margin:5px 4px 5px 0;
+}
+
+button.action:hover{
+background:#7c3aed;
+}
+
+button.back{
+background:#292936;
+color:white;
+border:0;
+border-radius:10px;
+padding:12px 17px;
+cursor:pointer;
+}
+
+.result{
+background:#0b0b10;
+border:1px solid #30303d;
+border-radius:10px;
+padding:14px;
+margin-top:10px;
+white-space:pre-wrap;
+word-break:break-word;
+min-height:45px;
+}
+
+.success{
+color:#4ade80;
+}
+
+.error{
+color:#f87171;
+}
+
+.row{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.row>*{
+flex:1;
+min-width:180px;
+}
+
+/* ABOUT MODAL */
+
+.modal{
+display:none;
+position:fixed;
+z-index:999;
+inset:0;
+background:rgba(0,0,0,.75);
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.modal.active{
+display:flex;
+}
+
+.modal-box{
+width:100%;
+max-width:520px;
+background:#15151d;
+border:1px solid #30303d;
+border-radius:20px;
+padding:30px;
+box-shadow:0 20px 80px rgba(0,0,0,.5);
+}
+
+.modal-box h2{
+margin-top:0;
+}
+
+.modal-box p{
+color:#aaa;
+line-height:1.7;
+}
+
+.close{
+float:right;
+background:#292936;
+border:0;
+color:#fff;
+border-radius:8px;
+padding:7px 11px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+color:#666;
+padding:40px 20px;
+}
+
+@media(max-width:600px){
+header{
+padding:18px 5%;
+}
+
+main{
+padding:45px 15px;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Tool<span>box</span></div>
+
+<button onclick="openAbout()">About</button>
+</header>
+
+<main>
+
+<section id="home">
+
+<div class="hero">
+<h1>Simple tools.<br><span>Zero hassle.</span></h1>
+
+<p>
+Fast, free and easy-to-use online tools for developers,
+students and everyone else.
+</p>
+
+<input
+class="search"
+id="search"
+placeholder="Search tools..."
+oninput="filterTools()">
+</div>
+
+<!-- TOP AD -->
+<div class="ad">
+<span>ADVERTISEMENT</span>
+</div>
+
+<h2>All Tools</h2>
+
+<div class="grid" id="tools">
+
+<div class="card" data-name="json formatter" onclick="openTool('json')">
+<div class="icon">{ }</div>
+<h3>JSON Formatter</h3>
+<p>Format and beautify JSON data.</p>
+</div>
+
+<div class="card" data-name="json validator" onclick="openTool('json')">
+<div class="icon">✓</div>
+<h3>JSON Validator</h3>
+<p>Check whether your JSON is valid.</p>
+</div>
+
+<div class="card" data-name="base64 encoder decoder" onclick="openTool('base64')">
+<div class="icon">64</div>
+<h3>Base64</h3>
+<p>Encode and decode Base64 text.</p>
+</div>
+
+<div class="card" data-name="uuid generator" onclick="openTool('uuid')">
+<div class="icon">UUID</div>
+<h3>UUID Generator</h3>
+<p>Generate random UUIDs instantly.</p>
+</div>
+
+<div class="card" data-name="password generator" onclick="openTool('password')">
+<div class="icon">🔑</div>
+<h3>Password Generator</h3>
+<p>Create strong random passwords.</p>
+</div>
+
+<div class="card" data-name="sha256 hash" onclick="openTool('sha')">
+<div class="icon">#</div>
+<h3>SHA-256</h3>
+<p>Generate SHA-256 hashes in your browser.</p>
+</div>
+
+<div class="card" data-name="md5 hash" onclick="openTool('md5')">
+<div class="icon">MD5</div>
+<h3>MD5 Hash</h3>
+<p>Generate MD5 hashes from text.</p>
+</div>
+
+<div class="card" data-name="text counter" onclick="openTool('counter')">
+<div class="icon">Aa</div>
+<h3>Text Counter</h3>
+<p>Count characters, words and lines.</p>
+</div>
+
+<div class="card" data-name="case converter" onclick="openTool('case')">
+<div class="icon">Aa</div>
+<h3>Case Converter</h3>
+<p>Convert text between different cases.</p>
+</div>
+
+<div class="card" data-name="lorem ipsum" onclick="openTool('lorem')">
+<div class="icon">¶</div>
+<h3>Lorem Ipsum</h3>
+<p>Generate placeholder text quickly.</p>
+</div>
+
+<div class="card" data-name="binary converter" onclick="openTool('binary')">
+<div class="icon">0101</div>
+<h3>Binary Converter</h3>
+<p>Convert binary and decimal numbers.</p>
+</div>
+
+<div class="card" data-name="hex converter" onclick="openTool('hex')">
+<div class="icon">0x</div>
+<h3>Hex Converter</h3>
+<p>Convert hexadecimal and decimal.</p>
+</div>
+
+<div class="card" data-name="timestamp converter">
+<div class="icon">◷</div>
+<h3>Timestamp Converter</h3>
+<p>Convert Unix timestamps to dates.</p>
+</div>
+
+<div class="card" data-name="url encoder decoder">
+<div class="icon">↗</div>
+<h3>URL Encoder</h3>
+<p>Encode or decode URL strings.</p>
+</div>
+
+<div class="card" data-name="qr code generator">
+<div class="icon">▦</div>
+<h3>QR Code Generator</h3>
+<p>Create QR codes from text or URLs.</p>
+</div>
+
+<div class="card" data-name="color converter">
+<div class="icon">◉</div>
+<h3>Color Converter</h3>
+<p>Convert HEX, RGB and HSL colors.</p>
+</div>
+
+<div class="card" data-name="unit converter">
+<div class="icon">↔</div>
+<h3>Unit Converter</h3>
+<p>Convert common measurement units.</p>
+</div>
+
+<div class="card" data-name="ip address info">
+<div class="icon">IP</div>
+<h3>IP Address Info</h3>
+<p>View information about an IP address.</p>
+</div>
+
+<div class="card" data-name="subnet calculator">
+<div class="icon">⌘</div>
+<h3>Subnet Calculator</h3>
+<p>Calculate IPv4 subnet information.</p>
+</div>
+
+<div class="card" data-name="regex tester">
+<div class="icon">.*</div>
+<h3>Regex Tester</h3>
+<p>Test regular expressions instantly.</p>
+</div>
+
+</div>
+
+<!-- MIDDLE AD -->
+<div class="ad">
+<span>ADVERTISEMENT</span>
+</div>
+
+</section>
+
+<!-- JSON -->
+
+<section class="tool" id="json">
+
+<h2>JSON Formatter & Validator</h2>
+
+<textarea id="jsonInput"
+placeholder='{"hello":"world"}'></textarea>
+
+<button class="action" onclick="formatJSON()">Format JSON</button>
+<button class="action" onclick="validateJSON()">Validate</button>
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="jsonResult"></div>
+
+</section>
+
+<!-- BASE64 -->
+
+<section class="tool" id="base64">
+
+<h2>Base64 Encoder / Decoder</h2>
+
+<textarea id="baseInput"
+placeholder="Enter text..."></textarea>
+
+<button class="action" onclick="encode64()">Encode</button>
+<button class="action" onclick="decode64()">Decode</button>
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="baseResult"></div>
+
+</section>
+
+<!-- UUID -->
+
+<section class="tool" id="uuid">
+
+<h2>UUID Generator</h2>
+
+<button class="action" onclick="generateUUID()">
+Generate UUID
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="uuidResult"></div>
+
+</section>
+
+<!-- PASSWORD -->
+
+<section class="tool" id="password">
+
+<h2>Password Generator</h2>
+
+<input
+id="passLength"
+type="number"
+min="4"
+max="256"
+value="20"
+placeholder="Length">
+
+<button class="action" onclick="generatePassword()">
+Generate Password
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="passResult"></div>
+
+</section>
+
+<!-- SHA -->
+
+<section class="tool" id="sha">
+
+<h2>SHA-256</h2>
+
+<textarea id="shaInput"
+placeholder="Enter text..."></textarea>
+
+<button class="action" onclick="sha256()">
+Generate Hash
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="shaResult"></div>
+
+</section>
+
+<!-- MD5 -->
+
+<section class="tool" id="md5">
+
+<h2>MD5 Hash</h2>
+
+<textarea id="md5Input"
+placeholder="Enter text..."></textarea>
+
+<button class="action" onclick="md5()">
+Generate Hash
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="md5Result"></div>
+
+</section>
+
+<!-- COUNTER -->
+
+<section class="tool" id="counter">
+
+<h2>Text Counter</h2>
+
+<textarea id="counterInput"
+oninput="countText()"
+placeholder="Type or paste text..."></textarea>
+
+<div class="result" id="counterResult">Characters: 0
+Words: 0
+Lines: 0</div>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+</section>
+
+<!-- CASE -->
+
+<section class="tool" id="case">
+
+<h2>Case Converter</h2>
+
+<textarea id="caseInput"
+placeholder="Enter text..."></textarea>
+
+<button class="action" onclick="changeCase('upper')">
+UPPERCASE
+</button>
+
+<button class="action" onclick="changeCase('lower')">
+lowercase
+</button>
+
+<button class="action" onclick="changeCase('title')">
+Title Case
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="caseResult"></div>
+
+</section>
+
+<!-- LOREM -->
+
+<section class="tool" id="lorem">
+
+<h2>Lorem Ipsum Generator</h2>
+
+<input
+id="loremCount"
+type="number"
+min="1"
+max="50"
+value="3">
+
+<button class="action" onclick="generateLorem()">
+Generate
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="loremResult"></div>
+
+</section>
+
+<!-- BINARY -->
+
+<section class="tool" id="binary">
+
+<h2>Binary ↔ Decimal</h2>
+
+<input id="binaryInput"
+placeholder="101010">
+
+<button class="action" onclick="binaryToDecimal()">
+Binary → Decimal
+</button>
+
+<button class="action" onclick="decimalToBinary()">
+Decimal → Binary
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="binaryResult"></div>
+
+</section>
+
+<!-- HEX -->
+
+<section class="tool" id="hex">
+
+<h2>Hex ↔ Decimal</h2>
+
+<input id="hexInput"
+placeholder="FF">
+
+<button class="action" onclick="hexToDecimal()">
+Hex → Decimal
+</button>
+
+<button class="action" onclick="decimalToHex()">
+Decimal → Hex
+</button>
+
+<button class="back" onclick="showHome()">← Back</button>
+
+<div class="result" id="hexResult"></div>
+
+</section>
+
+<!-- BOTTOM AD -->
+
+<div class="ad small">
+<span>ADVERTISEMENT</span>
+</div>
+
+</main>
+
+<footer>
+© 2026 Toolbox · Free online tools
+</footer>
+
+<!-- ABOUT -->
+
+<div class="modal" id="aboutModal" onclick="closeAbout(event)">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeAbout()">
+✕
+</button>
+
+<h2>About Toolbox</h2>
+
+<p>
+Toolbox is a collection of fast, simple and free online tools
+for developers, students and everyone else.
+</p>
+
+<p>
+Everything is designed to be lightweight, easy to use and
+privacy-friendly whenever possible.
+</p>
+
+<p>
+No complicated setup. No unnecessary hassle.
+Just open a tool and use it.
+</p>
+
+<p>
+<strong>Toolbox · 2026</strong>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function hideTools(){
+document.querySelectorAll('.tool')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById('home').style.display='none';
+}
+
+function openTool(id){
+hideTools();
+
+document.getElementById(id)
+.classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+}
+
+function showHome(){
+
+document.querySelectorAll('.tool')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById('home')
+.style.display='block';
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+}
+
+function filterTools(){
+
+let q=document
+.getElementById('search')
+.value
+.toLowerCase();
+
+document
+.querySelectorAll('.card')
+.forEach(c=>{
+
+c.style.display=
+c.dataset.name.includes(q)
+?'block'
+:'none';
+
+});
+
+}
+
+function openAbout(){
+
+document
+.getElementById('aboutModal')
+.classList.add('active');
+
+}
+
+function closeAbout(e){
+
+if(!e ||
+e.target===document.getElementById('aboutModal') ||
+e.target.classList.contains('close')){
+
+document
+.getElementById('aboutModal')
+.classList.remove('active');
+
+}
+
+}
+
+function formatJSON(){
+
+try{
+
+let obj=JSON.parse(
+document.getElementById('jsonInput').value
+);
+
+document.getElementById('jsonResult')
+.innerHTML=
+'<span class="success">✓ Valid JSON</span>\n\n'+
+escapeHTML(JSON.stringify(obj,null,2));
+
+}catch(e){
+
+document.getElementById('jsonResult')
+.innerHTML=
+'<span class="error">✗ Invalid JSON</span>\n\n'+
+escapeHTML(e.message);
+
+}
+
+}
+
+function validateJSON(){
+
+try{
+
+JSON.parse(
+document.getElementById('jsonInput').value
+);
+
+document.getElementById('jsonResult')
+.innerHTML=
+'<span class="success">✓ JSON is valid.</span>';
+
+}catch(e){
+
+document.getElementById('jsonResult')
+.innerHTML=
+'<span class="error">✗ JSON is invalid.</span>\n'+
+escapeHTML(e.message);
+
+}
+
+}
+
+function encode64(){
+
+try{
+
+document.getElementById('baseResult')
+.textContent=btoa(
+unescape(
+encodeURIComponent(
+document.getElementById('baseInput').value
+)
+)
+);
+
+}catch(e){
+
+document.getElementById('baseResult')
+.textContent=e.message;
+
+}
+
+}
+
+function decode64(){
+
+try{
+
+document.getElementById('baseResult')
+.textContent=
+decodeURIComponent(
+escape(
+atob(
+document.getElementById('baseInput').value
+)
+)
+);
+
+}catch(e){
+
+document.getElementById('baseResult')
+.textContent='Invalid Base64';
+
+}
+
+}
+
+function generateUUID(){
+
+document.getElementById('uuidResult')
+.textContent=crypto.randomUUID();
+
+}
+
+function generatePassword(){
+
+let n=Math.min(
+256,
+Math.max(
+4,
+parseInt(
+document.getElementById('passLength').value
+)||20
+)
+);
+
+let chars=
+'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}';
+
+let arr=new Uint32Array(n);
+
+crypto.getRandomValues(arr);
+
+let out='';
+
+for(let i=0;i<n;i++){
+
+out+=chars[
+arr[i]%chars.length
+];
+
+}
+
+document.getElementById('passResult')
+.textContent=out;
+
+}
+
+async function sha256(){
+
+let text=
+document.getElementById('shaInput').value;
+
+let data=
+new TextEncoder().encode(text);
+
+let hash=
+await crypto.subtle.digest(
+'SHA-256',
+data
+);
+
+document.getElementById('shaResult')
+.textContent=
+[...new Uint8Array(hash)]
+.map(b=>b.toString(16).padStart(2,'0'))
+.join('');
+
+}
+
+function md5(str){
+
+str=document.getElementById('md5Input').value;
+
+function r(n,c){
+return(n<<c)|(n>>>(32-c))
+}
+
+function add(a,b){
+return(a+b)>>>0
+}
+
+function cmn(q,a,b,x,s,t){
+return add(
+r(
+add(
+add(a,q),
+add(x,t)
+),
+s
+),
+b
+)
+}
+
+function ff(a,b,c,d,x,s,t){
+return cmn(
+(b&c)|((~b)&d),
+a,b,x,s,t
+)
+}
+
+function gg(a,b,c,d,x,s,t){
+return cmn(
+(b&d)|(c&(~d)),
+a,b,x,s,t
+)
+}
+
+function hh(a,b,c,d,x,s,t){
+return cmn(
+b^c^d,
+a,b,x,s,t
+)
+}
+
+function ii(a,b,c,d,x,s,t){
+return cmn(
+c^(b|(~d)),
+a,b,x,s,t
+)
+
+}
+
+let bytes=
+new TextEncoder().encode(str);
+
+let len=bytes.length;
+
+let words=[];
+
+for(let i=0;i<len;i++){
+
+words[i>>2]|=
+bytes[i]<<((i%4)*8);
+
+}
+
+words[len>>2]|=
+0x80<<((len%4)*8);
+
+words[
+(((len+8)>>6)<<4)+14
+]=len*8;
+
+let a=0x67452301;
+let b=0xefcdab89;
+let c=0x98badcfe;
+let d=0x10325476;
+
+for(
+let i=0;
+i<words.length;
+i+=16
+){
+
+let A=a,B=b,C=c,D=d;
+
+a=ff(a,b,c,d,words[i],7,0xd76aa478);
+d=ff(d,a,b,c,words[i+1],12,0xe8c7b756);
+c=ff(c,d,a,b,words[i+2],17,0x242070db);
+b=ff(b,c,d,a,words[i+3],22,0xc1bdcee);
+
+a=ff(a,b,c,d,words[i+4],7,0xf57c0faf);
+d=ff(d,a,b,c,words[i+5],12,0x4787c62a);
+c=ff(c,d,a,b,words[i+6],17,0xa8304613);
+b=ff(b,c,d,a,words[i+7],22,0xfd469501);
+
+a=ff(a,b,c,d,words[i+8],7,0x698098d8);
+d=ff(d,a,b,c,words[i+9],12,0x8b44f7af);
+c=ff(c,d,a,b,words[i+10],17,0xffff5bb1);
+b=ff(b,c,d,a,words[i+11],22,0x895cd7be);
+
+a=ff(a,b,c,d,words[i+12],7,0x6b901122);
+d=ff(d,a,b,c,words[i+13],12,0xfd987193);
+c=ff(c,d,a,b,words[i+14],17,0xa679438e);
+b=ff(b,c,d,a,words[i+15],22,0x49b40821);
+
+a=gg(a,b,c,d,words[i+1],5,0xf61e2562);
+d=gg(d,a,b,c,words[i+6],9,0xc040b340);
+c=gg(c,d,a,b,words[i+11],14,0x265e5a51);
+b=gg(b,c,d,a,words[i],20,0xe9b6c7aa);
+
+a=gg(a,b,c,d,words[i+5],5,0xd62f105d);
+d=gg(d,a,b,c,words[i+10],9,0x02441453);
+c=gg(c,d,a,b,words[i+15],14,0xd8a1e681);
+b=gg(b,c,d,a,words[i+4],20,0xe7d3fbc8);
+
+a=gg(a,b,c,d,words[i+9],5,0x21e1cde6);
+d=gg(d,a,b,c,words[i+14],9,0xc33707d6);
+c=gg(c,d,a,b,words[i+3],14,0xf4d50d87);
+b=gg(b,c,d,a,words[i+8],20,0x455a14ed);
+
+a=gg(a,b,c,d,words[i+13],5,0xa9e3e905);
+d=gg(d,a,b,c,words[i+2],9,0xfcefa3f8);
+c=gg(c,d,a,b,words[i+7],14,0x676f02d9);
+b=gg(b,c,d,a,words[i+12],20,0x8d2a4c8a);
+
+a=hh(a,b,c,d,words[i+5],4,0xfffa3942);
+d=hh(d,a,b,c,words[i+8],11,0x8771f681);
+c=hh(c,d,a,b,words[i+11],16,0x6d9d6122);
+b=hh(b,c,d,a,words[i+14],23,0xfde5380c);
+
+a=hh(a,b,c,d,words[i+1],4,0xa4beea44);
+d=hh(d,a,b,c,words[i+4],11,0x4bdecfa9);
+c=hh(c,d,a,b,words[i+7],16,0xf6bb4b60);
+b=hh(b,c,d,a,words[i+10],23,0xbebfbc70);
+
+a=hh(a,b,c,d,words[i+13],4,0x289b7ec6);
+d=hh(d,a,b,c,words[i],11,0xeaa127fa);
+c=hh(c,d,a,b,words[i+3],16,0xd4ef3085);
+b=hh(b,c,d,a,words[i+6],23,0x04881d05);
+
+a=hh(a,b,c,d,words[i+9],4,0xd9d4d039);
+d=hh(d,a,b,c,words[i+12],11,0xe6db99e5);
+c=hh(c,d,a,b,words[i+15],16,0x1fa27cf8);
+b=hh(b,c,d,a,words[i+2],23,0xc4ac5665);
+
+a=ii(a,b,c,d,words[i],6,0xf4292244);
+d=ii(d,a,b,c,words[i+7],10,0x432aff97);
+c=ii(c,d,a,b,words[i+14],15,0xab9423a7);
+b=ii(b,c,d,a,words[i+5],21,0xfc93a039);
+
+a=ii(a,b,c,d,words[i+12],6,0x655b59c3);
+d=ii(d,a,b,c,words[i+3],10,0x8f0ccc92);
+c=ii(c,d,a,b,words[i+10],15,0xffeff47d);
+b=ii(b,c,d,a,words[i+1],21,0x85845dd1);
+
+a=ii(a,b,c,d,words[i+8],6,0x6fa87e4f);
+d=ii(d,a,b,c,words[i+15],10,0xfe2ce6e0);
+c=ii(c,d,a,b,words[i+6],15,0xa3014314);
+b=ii(b,c,d,a,words[i+13],21,0x4e0811a1);
+
+a=ii(a,b,c,d,words[i+4],6,0xf7537e82);
+d=ii(d,a,b,c,words[i+11],10,0xbd3af235);
+c=ii(c,d,a,b,words[i+2],15,0x2ad7d2bb);
+b=ii(b,c,d,a,words[i+9],21,0xeb86d391);
+
+a=add(a,A);
+b=add(b,B);
+c=add(c,C);
+d=add(d,D);
+
+}
+
+let out='';
+
+for(let x of [a,b,c,d]){
+
+for(let j=0;j<4;j++){
+
+out+=
+((x>>>(j*8))&255)
+.toString(16)
+.padStart(2,'0');
+
+}
+
+}
+
+document.getElementById('md5Result')
+.textContent=out;
+
+}
+
+function countText(){
+
+let t=
+document.getElementById('counterInput').value;
+
+let words=
+t.trim()
+?t.trim().split(/\s+/).length
+:0;
+
+let lines=
+t?t.split('\n').length:0;
+
+document.getElementById('counterResult')
+.textContent=
+'Characters: '+t.length+
+'\nWords: '+words+
+'\nLines: '+lines;
+
+}
+
+function changeCase(type){
+
+let t=
+document.getElementById('caseInput').value;
+
+if(type==='upper')
+t=t.toUpperCase();
+
+if(type==='lower')
+t=t.toLowerCase();
+
+if(type==='title')
+t=t.toLowerCase()
+.replace(/\b\w/g,c=>c.toUpperCase());
+
+document.getElementById('caseResult')
+.textContent=t;
+
+}
+
+function generateLorem(){
+
+let n=Math.min(
+50,
+Math.max(
+1,
+parseInt(
+document.getElementById('loremCount').value
+)||3
+)
+);
+
+let text=
+'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+
+document.getElementById('loremResult')
+.textContent=
+Array(n).fill(text).join('\n\n');
+
+}
+
+function binaryToDecimal(){
+
+let v=
+document.getElementById('binaryInput')
+.value.trim();
+
+if(!/^[01]+$/.test(v)){
+
+document.getElementById('binaryResult')
+.textContent='Invalid binary number';
+
+return;
+
+}
+
+document.getElementById('binaryResult')
+.textContent=
+BigInt('0b'+v).toString(10);
+
+}
+
+function decimalToBinary(){
+
+try{
+
+let v=
+BigInt(
+document.getElementById('binaryInput')
+.value.trim()
+);
+
+document.getElementById('binaryResult')
+.textContent=
+v.toString(2);
+
+}catch(e){
+
+document.getElementById('binaryResult')
+.textContent='Invalid decimal number';
+
+}
+
+}
+
+function hexToDecimal(){
+
+let v=
+document.getElementById('hexInput')
+.value.trim()
+.replace(/^0x/i,'');
+
+if(!/^[0-9a-f]+$/i.test(v)){
+
+document.getElementById('hexResult')
+.textContent='Invalid hexadecimal number';
+
+return;
+
+}
+
+document.getElementById('hexResult')
+.textContent=
+BigInt('0x'+v).toString(10);
+
+}
+
+function decimalToHex(){
+
+try{
+
+let v=
+BigInt(
+document.getElementById('hexInput')
+.value.trim()
+);
+
+document.getElementById('hexResult')
+.textContent=
+'0x'+v.toString(16).toUpperCase();
+
+}catch(e){
+
+document.getElementById('hexResult')
+.textContent=
+'Invalid decimal number';
+
+}
+
+}
+
+function escapeHTML(s){
+
+return s
+.replace(/&/g,'&amp;')
+.replace(/</g,'&lt;')
+.replace(/>/g,'&gt;');
+
+}
+
+</script>
+
+</body>
+</html>
